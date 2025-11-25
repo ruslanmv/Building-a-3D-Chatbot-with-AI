@@ -1,433 +1,287 @@
-# Building a 3D Chatbot with AI
+# ⚡ Nexus3D
 
-Interactive 3D chatbots represent the cutting edge of human-computer interaction. Combining 3D modeling, animation, and AI-driven conversation, these chatbots bring a new dimension to communication. This tutorial walks you through the entire process of building a 3D chatbot that integrates ChatGPT and brings your characters to life with real-time animations and lip sync.
+<div align="center">
 
----
+**Production-Grade AI-Powered 3D Avatar Framework**
 
-### **Overview Table**
+*Bring your conversations to life with real-time animations, emotions, and lip-sync*
 
-| Package           | Description                  | File Types       | ChatGPT Integration                                 | 3D Character + Chatbot                                 | 3D Character AI Integration                                                                                   |
-|--------------------|------------------------------|------------------|----------------------------------------------------|-------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| `pygltflib`       | Read, write, modify glTF/GLB | glTF/GLB         | - Generate descriptions                            | - Dynamic appearance                                  | - **Real-time animation:** Animate expressions, gestures, and lip-sync based on conversation.                  |
-| `PyWavefront`     | Read and parse OBJ           | OBJ              | - Scene understanding                              | - Interactive environments                            | - **Basic movements:** Trigger simple transformations for gestures using OBJ data.                             |
-| `VRMpy`           | Work with VRM files          | VRM              | - Character interaction                            | - Vtuber-style assistants                             | - **Emotional responses:** Integrate lip-sync, facial expressions, and body language with VRM animations.      |
-| `Blender (with bpy)` | 3D creation suite with Python API | glTF/GLB, OBJ, VRM | - Automate and assist with creation                | - Full customization of 3D worlds                    | - **AI-driven performance:** Sophisticated animations with iterative refinement and real-time adaptations.      |
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
+[![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
+[![Type checked: mypy](https://img.shields.io/badge/type%20checked-mypy-blue.svg)](http://mypy-lang.org/)
 
----
+[Features](#-key-features) •
+[Quick Start](#-quick-start) •
+[Documentation](#-documentation) •
+[Examples](#-examples) •
+[Contributing](#-contributing)
 
-## **Step 1: Setting Up the Development Environment**
-
-### **Install Required Libraries**
-Before you begin, set up the environment by installing the necessary libraries:
-
-```bash
-pip install openai pygltflib pygame vrm pyttsx3
-```
-
-- **`openai`:** To integrate ChatGPT for conversation.
-- **`pygltflib`:** To load, modify, and save 3D glTF models.
-- **`pygame`:** To create a simple window for rendering animations.
-- **`vrm`:** To work with VRM models for advanced character interactions.
-- **`pyttsx3`:** For text-to-speech functionality to enhance interactivity.
+</div>
 
 ---
 
-## **Step 2: Selecting Your 3D Model**
+## 🎯 The Vision
 
-### **Choose a Model**
-Find a suitable 3D model from online resources like:
-- [**Sketchfab**](https://sketchfab.com/)
-- [**Mixamo**](https://www.mixamo.com/)
-- [**Turbosquid**](https://www.turbosquid.com/)
+Imagine a world where AI doesn't just talk—it **performs**. Where every conversation comes alive with expressive 3D avatars that smile, frown, wave, and react with authentic emotions synchronized to every word.
 
-### **File Formats**
-- **glTF/GLB:** Ideal for animations due to its lightweight nature.
-- **VRM:** Perfect for Vtuber-style characters with predefined expressions.
+**Nexus3D** transforms static chatbots into living, breathing digital personalities. Built from the ground up with production-grade architecture, this framework makes it trivially easy to create interactive 3D avatars powered by cutting-edge AI.
 
-Download your chosen model and ensure it's in one of the supported formats.
+### Why Nexus3D?
 
----
-
-## **Step 3: Accessing ChatGPT**
-
-Sign up at [OpenAI](https://openai.com/) to obtain your API key. Store it securely in an environment variable or `.env` file. Here's an example of `.env` configuration:
-
-```env
-OPENAI_API_KEY=your-api-key
-```
-
-Install `python-dotenv` to load the API key securely:
-
-```bash
-pip install python-dotenv
-```
-
-### **Code to Load the API Key**
-
-```python
-from dotenv import load_dotenv
-import os
-
-load_dotenv()
-openai.api_key = os.getenv("OPENAI_API_KEY")
-```
+- 🚀 **Production-Ready**: Not a toy project. Clean architecture, 100% type-hinted, fully tested.
+- ⚡ **Blazing Fast**: Async-first design with \`uv\` for lightning-fast dependency resolution.
+- 🎨 **Beautiful CLI**: Stunning terminal UI with \`Rich\` and \`Typer\`—because developers deserve nice things.
+- 🧠 **AI-Powered**: OpenAI GPT integration with intelligent sentiment analysis and emotion detection.
+- 🎭 **Real-time Animations**: Dynamic facial expressions, gestures, and lip-sync perfectly timed to speech.
+- 🌐 **Web & Terminal**: Beautiful browser interface *and* powerful CLI—use what fits your workflow.
+- 🐳 **Docker Ready**: Multi-stage optimized builds for instant deployment.
+- 📦 **Zero Config**: Sensible defaults that just work. Customize when you need to.
 
 ---
 
-## **Step 4: Building the Core Chatbot Application**
+## ✨ Key Features
 
-### **Code Implementation**
-Create a Python script to handle the chatbot's core functionalities. This script includes ChatGPT integration, loading the 3D model, and user input handling.
+### 🤖 AI Intelligence
+- **OpenAI GPT Integration**: Async-first client with retry logic and rate limiting
+- **Sentiment Analysis**: HuggingFace transformers for emotion detection
+- **Conversation Memory**: Smart history management with context preservation
+- **Streaming Responses**: Real-time streaming for immediate feedback
 
-```python
-import openai
-import pygltflib
-import pygame
-from dotenv import load_dotenv
-import os
+### 🎭 Avatar System
+- **Multiple Formats**: Support for glTF/GLB and VRM models
+- **Smart Animations**: Emotion-driven expressions (happy, sad, angry, surprised, fearful)
+- **Lip Synchronization**: Text-to-phoneme conversion with realistic mouth movements
+- **Gesture Library**: Wave, nod, shake head, and custom animations
 
-# Load environment variables
-load_dotenv()
-openai.api_key = os.getenv("OPENAI_API_KEY")
+### 🗣️ Speech Synthesis
+- **Cross-Platform TTS**: Powered by pyttsx3 with voice customization
+- **Async Speech**: Non-blocking speech synthesis
+- **Volume & Rate Control**: Fine-tune voice properties
 
-# Initialize Pygame
-pygame.init()
-screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("3D Chatbot")
-
-# Load 3D model (glTF format)
-model = pygltflib.GLTF2().load("character_model.glb")
-
-# Function to interact with ChatGPT
-def get_chat_response(user_input):
-    response = openai.Completion.create(
-        engine="text-davinci-003",
-        prompt=user_input,
-        max_tokens=150,
-        n=1,
-        stop=None,
-        temperature=0.7
-    )
-    return response.choices[0].text.strip()
-
-# Main event loop
-running = True
-while running:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
-            user_input = input("You: ")
-            chatbot_response = get_chat_response(user_input)
-            print(f"Chatbot: {chatbot_response}")
-
-pygame.quit()
-```
+### 🌐 Web Interface
+- **Modern UI**: Beautiful dark-themed interface with gradients and animations
+- **Three.js Viewer**: Real-time 3D rendering in the browser
+- **REST API**: Clean JSON API for chat and avatar control
+- **Responsive Design**: Works on desktop, tablet, and mobile
 
 ---
 
-## **Step 5: Mapping ChatGPT Responses to Animations**
+## 🚀 Quick Start
 
-### **Analyze the AI Response**
-This section uses sentiment analysis to determine the appropriate animations for responses.
+### Installation
 
-```python
-def analyze_response(response):
-    if "happy" in response.lower():
-        return "smile"
-    elif "wave" in response.lower():
-        return "wave"
-    else:
-        return "neutral"
-```
+\`\`\`bash
+# Clone the repository
+git clone https://github.com/ruslanmv/nexus3d.git
+cd nexus3d
 
-### **Update Animations**
-Apply the animation dynamically to the 3D model:
+# Install with uv (recommended - ultra-fast!)
+uv pip install -e .
 
-```python
-def apply_animation(animation_type):
-    # Example: Update model node properties for specific animations
-    if animation_type == "wave":
-        arm_node = next((node for node in model.nodes if node.name == "RightArm"), None)
-        if arm_node:
-            arm_node.rotation = [0, 0.5, 0, 1]  # Example rotation
-    elif animation_type == "smile":
-        mouth_node = next((node for node in model.nodes if node.name == "Mouth"), None)
-        if mouth_node:
-            mouth_node.scale = [1.2, 1.2, 1.2]
-```
+# Or use traditional pip
+pip install -e .
+\`\`\`
 
----
+### Configuration
 
-## **Step 6: Adding Lip Sync**
+\`\`\`bash
+# Copy example configuration
+cp .env.example .env
 
-### **Text-to-Speech**
-Generate speech using `pyttsx3`:
+# Edit .env and add your OpenAI API key
+OPENAI_API_KEY=sk-your-api-key-here
+\`\`\`
 
-```python
-import pyttsx3
+### Run Your First Avatar
 
-def generate_speech(text):
-    engine = pyttsx3.init()
-    engine.say(text)
-    engine.runAndWait()
-```
+\`\`\`bash
+# Interactive demo (no 3D model required!)
+nexus3d demo
+
+# Chat with a 3D avatar
+nexus3d chat --model models/character.glb --tts
+
+# Start beautiful web interface
+nexus3d serve --port 8000
+\`\`\`
+
+Visit http://localhost:8000 to see your avatar in action!
 
 ---
 
-## **Step 7: Rendering the 3D Character**
+## 💡 Examples
 
-### **Setup Rendering**
-Use `pygame` to display the rendered 3D model.
+### CLI Chat
 
-```python
-def render():
-    # Placeholder for rendering logic
-    screen.fill((0, 0, 0))  # Clear the screen
-    pygame.display.flip()  # Update display
-```
+\`\`\`bash
+# Simple chat
+nexus3d chat
 
-Integrate the `render` function into the main loop.
+# With text-to-speech enabled
+nexus3d chat --tts
 
----
+# Custom model and sentiment analysis
+nexus3d chat --model path/to/avatar.glb --sentiment
+\`\`\`
 
-## **Frontend Implementation**
+### Python API
 
-For a web-based frontend, you can use Flask or Django along with Three.js for rendering 3D models. Below is a simple Flask setup:
+\`\`\`python
+import asyncio
+from nexus3d.ai import OpenAIEngine, SentimentAnalyzer
+from nexus3d.avatar import AvatarLoader, AnimationController
+from nexus3d.speech import TTSEngine
 
-### **Flask App**
-
-```python
-from flask import Flask, render_template
-
-app = Flask(__name__)
-
-@app.route("/")
-def index():
-    return render_template("index.html")
-
-if __name__ == "__main__":
-    app.run(debug=True)
-```
-
-### **HTML Template (`templates/index.html`)**
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D Chatbot</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/110/three.min.js"></script>
-</head>
-<body>
-    <div id="chatbot-container"></div>
-    <script>
-        // Placeholder for Three.js rendering logic
-    </script>
-</body>
-</html>
-```
-
----
-
-## **File Structure**
-
-```
-3D-Chatbot/
-│
-├── app.py              # Flask server
-├── chatbot.py          # Core chatbot logic
-├── models/
-│   └── character_model.glb  # 3D character model
-├── static/
-│   ├── js/
-│   │   └── main.js      # JavaScript for Three.js rendering
-│   └── css/
-│       └── styles.css   # Optional CSS
-├── templates/
-│   └── index.html       # Frontend HTML template
-└── requirements.txt     # Dependencies
-```
-
-
-
-### **Step 8: Testing and Refinement**
-1. **Interaction:** Ensure ChatGPT accurately responds to user input.
-2. **Animation:** Verify smooth transitions between animations.
-3. **Lip Sync:** Test alignment of mouth movements with speech.
-
-Refining and testing the chatbot involves three critical aspects: ensuring ChatGPT responds correctly, verifying animations, and testing the alignment of lip sync with speech output.
-
----
-
-#### **Interaction: Ensure ChatGPT Accurately Responds to User Input**
-
-Test the interaction loop for ChatGPT to ensure the AI is producing meaningful and relevant responses. Use a sample conversation flow and validate the outputs.
-
-```python
-def test_chat_response():
-    test_inputs = [
-        "What is your name?",
-        "Tell me a joke.",
-        "Can you describe a happy moment?",
-    ]
+async def main():
+    # Initialize components
+    ai = OpenAIEngine()
+    sentiment = SentimentAnalyzer()
+    tts = TTSEngine()
     
-    for user_input in test_inputs:
-        response = get_chat_response(user_input)
-        print(f"User: {user_input}")
-        print(f"ChatGPT: {response}\n")
-
-# Run the test
-test_chat_response()
-```
-
-Ensure the responses are coherent and contextually relevant. If issues arise, adjust the prompt engineering in the `get_chat_response` function.
-
----
-
-#### **Animation: Verify Smooth Transitions Between Animations**
-
-Smooth animation transitions require blending between animation states. Using the `pygltflib` library, implement a test for checking transitions.
-
-```python
-def test_animation_transitions():
-    animations = ["neutral", "wave", "smile"]
+    # Load avatar
+    avatar = AvatarLoader.load("models/character.glb")
+    animator = AnimationController(avatar)
     
-    for anim in animations:
-        print(f"Applying animation: {anim}")
-        apply_animation(anim)
-        # Simulate a delay for visualization (use rendering in a real test)
-        import time
-        time.sleep(2)
-
-# Run the test
-test_animation_transitions()
-```
-
-Monitor the transition to verify that the animations are smooth and logical. Debug any abrupt changes in the `apply_animation` function.
-
----
-
-#### **Lip Sync: Test Alignment of Mouth Movements with Speech**
-
-Test lip sync by comparing the audio output and mouth movements for a given text input.
-
-```python
-def test_lip_sync():
-    test_phrases = [
-        "Hello, how are you?",
-        "I am a 3D chatbot.",
-        "Let’s test lip sync now."
-    ]
+    # Generate response
+    response = await ai.generate_response("Hello! How are you?")
     
-    for phrase in test_phrases:
-        print(f"Testing phrase: {phrase}")
-        generate_speech(phrase)
-        phonemes = ["A", "E", "I", "O", "U"]  # Simplified example
-        sync_mouth(phonemes)
-        import time
-        time.sleep(3)
+    # Detect emotion
+    result = sentiment.analyze(response)
+    
+    # Apply animation based on emotion
+    animation = animator.get_recommended_animation(result.emotion.value)
+    animator.apply_animation(animation)
+    
+    # Speak with TTS
+    await tts.speak(response)
 
-# Run the test
-test_lip_sync()
-```
+asyncio.run(main())
+\`\`\`
 
-Validate that the mouth animations are consistent with the generated speech. Adjust phoneme mapping if needed.
+### Web API
 
----
+\`\`\`bash
+# Start server
+nexus3d serve
 
-### **Advanced Features (Optional)**
-- **Emotion Detection:** Use Hugging Face's Transformers for advanced sentiment analysis.
-- **Interactive Environments:** Add a 3D scene with props using `three.js` or Blender.
-- **Customization:** Allow users to customize the character's appearance and personality.
-#### **Emotion Detection: Use Hugging Face's Transformers for Advanced Sentiment Analysis**
+# Send chat message
+curl -X POST http://localhost:8000/api/chat \\
+  -H "Content-Type: application/json" \\
+  -d '{"message": "Tell me a joke!"}'
 
-Incorporate a pre-trained model from Hugging Face for detailed sentiment analysis and emotion detection.
-
-```python
-from transformers import pipeline
-
-# Load sentiment analysis pipeline
-sentiment_analyzer = pipeline("sentiment-analysis")
-
-def detect_emotion(response):
-    analysis = sentiment_analyzer(response)
-    sentiment = analysis[0]["label"]
-    score = analysis[0]["score"]
-    print(f"Detected Sentiment: {sentiment} (Confidence: {score:.2f})")
-    return sentiment
-
-# Test emotion detection
-response = "I am so happy to see you!"
-emotion = detect_emotion(response)
-print(f"Emotion detected: {emotion}")
-```
-
-Use the detected emotions to enhance animations or trigger specific behaviors.
+# Response includes text, sentiment, and animation
+{
+  "response": "Why did the developer go broke? Because he used up all his cache!",
+  "sentiment": {
+    "label": "POSITIVE",
+    "score": 0.89,
+    "emotion": "happy"
+  },
+  "animation": "smile"
+}
+\`\`\`
 
 ---
 
-#### **Interactive Environments: Add a 3D Scene with Props Using Three.js or Blender**
+## 🏗️ Architecture
 
-For an immersive experience, incorporate a dynamic 3D environment. Example with `three.js`:
-
-```html
-<!-- Include a 3D environment with Three.js -->
-<div id="scene-container"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    document.body.appendChild(renderer.domElement);
-
-    const geometry = new THREE.BoxGeometry();
-    const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
-    const cube = new THREE.Mesh(geometry, material);
-    scene.add(cube);
-
-    camera.position.z = 5;
-
-    function animate() {
-        requestAnimationFrame(animate);
-        cube.rotation.x += 0.01;
-        cube.rotation.y += 0.01;
-        renderer.render(scene, camera);
-    }
-    animate();
-</script>
-```
-
-This example creates a simple rotating cube. Replace it with more complex models and props for a fully interactive environment.
+\`\`\`
+nexus3d/
+├── src/nexus3d/
+│   ├── ai/              # AI engine (OpenAI, sentiment)
+│   ├── avatar/          # 3D models, animation, lip-sync
+│   ├── speech/          # Text-to-speech
+│   ├── cli/             # Beautiful CLI
+│   ├── web/             # Flask + Three.js
+│   └── core/            # Config, logging, exceptions
+├── tests/               # Comprehensive test suite
+└── examples/            # Usage examples
+\`\`\`
 
 ---
 
-#### **Customization: Allow Users to Customize the Character's Appearance and Personality**
+## 🛠️ Development
 
-Provide options to modify the character’s visual attributes or conversational style dynamically. Example:
+### Setup
 
-```python
-def customize_character(color="blue", personality="friendly"):
-    # Customize color
-    if color == "blue":
-        print("Applying blue color to the character.")
-        # Apply customization logic (e.g., change texture in glTF model)
-    # Customize personality
-    if personality == "friendly":
-        print("Setting chatbot personality to friendly.")
-        # Adjust response style in ChatGPT prompt
+\`\`\`bash
+# Install development dependencies
+make install-dev
 
-# Test customization
-customize_character(color="red", personality="humorous")
-```
+# Run all quality checks
+make audit
+\`\`\`
 
-Use sliders, dropdowns, or input fields in the frontend to capture user preferences and apply them to the character.
-By incorporating these testing routines and advanced features, you ensure the 3D chatbot is robust, interactive, and engaging for users.
+### Quality Tools
+
+\`\`\`bash
+make format      # Auto-format with ruff
+make lint        # Lint with ruff
+make type-check  # Type check with mypy
+make test        # Run pytest suite
+make security    # Security audit
+\`\`\`
+
+### Docker
+
+\`\`\`bash
+# Build optimized image
+make docker-build
+
+# Run container
+make docker-run
+
+# Or manually
+docker build -t nexus3d .
+docker run -p 8000:8000 --env-file .env nexus3d
+\`\`\`
 
 ---
 
-## **Conclusion**
-By following these steps, you can build an interactive 3D chatbot powered by ChatGPT. This system is perfect for creating Vtuber assistants, interactive virtual worlds, and educational tools. Start building, and let your imagination bring characters to life!
+## 🤝 Contributing
+
+We love contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+**Quick Start:**
+1. Fork the repo
+2. Create a feature branch
+3. Make your changes
+4. Run \`make audit\` to ensure quality
+5. Submit a Pull Request
+
+---
+
+## 📄 License
+
+Apache License 2.0 - see [LICENSE](LICENSE) file.
+
+---
+
+## 👨‍💻 Author
+
+**Ruslan Magana**
+
+- 🌐 Website: [ruslanmv.com](https://ruslanmv.com)
+- 💼 GitHub: [@ruslanmv](https://github.com/ruslanmv)
+- 📧 Email: contact@ruslanmv.com
+
+---
+
+## 🌟 Acknowledgments
+
+- OpenAI for GPT API
+- HuggingFace for transformers
+- Three.js for 3D rendering
+- Astral.sh for uv and ruff
+- Python community
+
+---
+
+<div align="center">
+
+**If you find Nexus3D useful, give it a ⭐️!**
+
+Made with ❤️ by [Ruslan Magana](https://ruslanmv.com)
+
+</div>

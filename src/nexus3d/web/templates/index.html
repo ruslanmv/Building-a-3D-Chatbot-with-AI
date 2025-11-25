@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus3D - AI-Powered 3D Avatar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Nexus3D</h1>
+            <p class="subtitle">AI-Powered 3D Avatar Framework</p>
+            <p class="version">v{{ version }}</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 3D Viewer -->
+            <div class="viewer-container">
+                <div id="scene-container"></div>
+                <div class="viewer-info">
+                    <span id="emotion-display">😐 Neutral</span>
+                    <span id="animation-display">Animation: None</span>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages"></div>
+
+                <div class="chat-input-container">
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="Type your message..."
+                        autocomplete="off"
+                    />
+                    <button id="send-button">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Created by <a href="https://ruslanmv.com" target="_blank">Ruslan Magana</a></p>
+            <p><a href="https://github.com/ruslanmv/nexus3d" target="_blank">GitHub</a> |
+               <a href="/api/info" target="_blank">API Info</a></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/viewer.js') }}"></script>
+</body>
+</html>
